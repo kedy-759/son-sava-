@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: the-last-ward-v6
+    runtime: node
+    plan: free
+    buildCommand: node --check server.js
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20

@@ -1,0 +1,77 @@
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#000;color:#cfd3d0;font-family:Georgia,serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%}
+#fx{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.88) 100%),linear-gradient(90deg,rgba(18,42,62,.16),transparent 35%,rgba(90,12,10,.12)),repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
+.hide{display:none!important}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.88);z-index:10;text-align:center;padding:20px}
+h1{font-size:clamp(32px,8vw,84px);letter-spacing:.25em;margin:0;color:#b8c2bd;text-shadow:0 0 30px #400}
+button{background:transparent;color:#cfd3d0;border:1px solid #555;padding:12px 34px;font:inherit;letter-spacing:.2em;cursor:pointer}
+button:hover{background:#222;border-color:#a33}
+label{display:flex;gap:12px;align-items:center}small{opacity:.5;max-width:520px}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5;text-shadow:0 0 6px #000}
+#chap{position:absolute;top:14px;left:18px;opacity:.6;letter-spacing:.2em;font-size:13px}
+#obj{position:absolute;top:36px;left:18px;font-size:15px}
+#bat{position:absolute;bottom:18px;left:18px;width:90px;height:8px;border:1px solid #777}#batf{display:block;height:100%;background:#c8c070;width:100%}
+#prompt{position:absolute;top:58%;width:100%;text-align:center;color:#e8e0b0}
+#toast{position:absolute;bottom:14%;width:100%;text-align:center;font-style:italic;opacity:0;transition:opacity .6s}
+#rec{position:fixed;top:20px;right:24px;z-index:6;color:#e33;font-family:monospace;font-size:18px}
+.paper{background:#cfc6a8;color:#222;padding:26px;max-width:480px;text-align:left;font-family:'Courier New',monospace}.paper button{color:#222;border-color:#222;margin-top:10px}
+#menu,#pause,#settings,#note,#over,#end{font-family:Georgia,serif}
+#over h2{color:#a22}#end h2{color:#b8c2bd}
+input[type=range]{accent-color:#a33}
+
+:root{--b:clamp(64px,13vmin,104px);--j:clamp(120px,30vmin,200px);--g:2.4vmin;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.scr{overflow-y:auto;justify-content:safe center}.scr button{min-height:52px;min-width:min(70vw,280px)}input[type=range]{width:min(50vw,320px);height:34px}
+#touch{position:fixed;inset:0;z-index:7;pointer-events:none}
+#zl,#zr{position:absolute;top:0;height:100%;width:50%;pointer-events:auto;touch-action:none}#zl{left:0}#zr{right:0}
+#joy{position:absolute;left:calc(var(--sl) + 6vmin);bottom:calc(var(--sb) + 6vmin);width:var(--j);height:var(--j);border:2px solid #fff3;border-radius:50%;background:#fff1;pointer-events:none;opacity:.55;transition:opacity .2s}
+#joy.act{opacity:1}#joy i{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:#fff5;border:2px solid #fff6}
+#touch button{position:absolute;width:var(--b);height:var(--b);border-radius:50%;padding:0;min-width:0;min-height:0;background:#000a;border:2px solid #fff5;color:#e8e8e8;font:700 calc(var(--b)*.24)/1 Georgia,serif;letter-spacing:0;pointer-events:auto;touch-action:none}
+#touch button.act,#touch button.on{background:#8a2222cc;border-color:#fffa}
+#touch #tR{right:calc(var(--sr) + var(--g));bottom:calc(var(--sb) + var(--g))}
+#touch #tC{right:calc(var(--sr) + var(--g)*2 + var(--b));bottom:calc(var(--sb) + var(--g))}
+#touch #tF{right:calc(var(--sr) + var(--g));bottom:calc(var(--sb) + var(--g)*2 + var(--b))}
+#touch #tE{width:calc(var(--b)*1.2);height:calc(var(--b)*1.2);right:calc(var(--sr) + var(--g)*2 + var(--b));bottom:calc(var(--sb) + var(--g)*2 + var(--b));font-size:calc(var(--b)*.4);opacity:.7}
+#touch #tE.rdy{opacity:1;background:#a33c;border-color:#fff;box-shadow:0 0 18px #e55}
+#touch #tP{top:calc(env(safe-area-inset-top,0px) + var(--g));right:calc(var(--sr) + var(--g));width:calc(var(--b)*.7);height:calc(var(--b)*.7);font-size:calc(var(--b)*.22)}
+body.touch .scr button{min-height:60px;font-size:20px}body.touch input[type=checkbox]{transform:scale(1.8);margin:0 12px}body.touch select{font-size:18px;padding:8px}body.touch #prompt{font-size:18px;top:50%}body.touch #obj{max-width:55vw}
+#rot{display:none}@media(orientation:portrait){body.touch #rot{display:block;position:fixed;top:0;left:0;right:0;z-index:9;text-align:center;background:#000c;padding:8px;font-size:13px;pointer-events:none}}
+
+/* Cinematic hospital look: cold corridor shadows and restrained red practical light. */
+#fx{mix-blend-mode:normal;background:radial-gradient(ellipse at 50% 48%,transparent 28%,rgba(1,4,8,.48) 72%,rgba(0,0,0,.94) 100%),linear-gradient(90deg,rgba(20,43,62,.22),transparent 32%,transparent 68%,rgba(20,43,62,.2)),repeating-linear-gradient(0deg,rgba(190,210,220,.018) 0 1px,transparent 1px 4px)}
+#chap{color:#b7cbd7;text-shadow:0 0 10px #132c42}
+#obj{color:#d6d9d3;text-shadow:0 1px 5px #000,0 0 12px #000}
+
+/* DIRECTOR'S CUT — cinematic image treatment, upgraded HUD and tape archive */
+#fx{z-index:2;opacity:.92;background:radial-gradient(ellipse at 50% 44%,transparent 16%,rgba(0,5,11,.26) 58%,rgba(0,0,0,.9) 100%),linear-gradient(90deg,rgba(23,51,75,.23),transparent 30%,transparent 70%,rgba(27,46,66,.2)),repeating-linear-gradient(0deg,rgba(210,225,230,.017) 0 1px,transparent 1px 4px);}
+#fx:after{content:"";position:absolute;inset:0;opacity:.15;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.22) .45px,transparent .7px);background-size:4px 4px;mix-blend-mode:overlay;animation:filmGrain .22s steps(2) infinite}
+@keyframes filmGrain{0%{transform:translate(0,0)}25%{transform:translate(-1%,1%)}50%{transform:translate(1%,-1%)}75%{transform:translate(-.5%,.5%)}100%{transform:translate(0,0)}}
+body.cinematic #fx{background:radial-gradient(ellipse at 50% 45%,transparent 4%,rgba(0,0,0,.26) 58%,rgba(0,0,0,.92) 100%),linear-gradient(90deg,rgba(14,39,59,.25),transparent 35%,transparent 65%,rgba(100,18,16,.16))}
+#cinemaBars{position:fixed;inset:0;z-index:9;pointer-events:none}
+#cinemaBars .bar{position:absolute;left:0;width:100%;height:0;background:#000;transition:height .7s cubic-bezier(.2,.7,.2,1)}
+#cinemaBars .bar.top{top:0}#cinemaBars .bar.bottom{bottom:0}
+body.cinematic #cinemaBars .bar{height:7.5vh}
+#cineCaption{position:absolute;left:8%;right:8%;bottom:10.5vh;text-align:center;color:#e7e3d8;font:500 clamp(13px,2vw,20px)/1.5 Georgia,serif;letter-spacing:.19em;text-shadow:0 2px 8px #000,0 0 18px #000;opacity:0;transition:opacity .45s}
+#cineCaption.show{opacity:1}
+#cineFade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1s}
+#inventory{position:absolute;right:18px;bottom:16px;max-width:min(54vw,520px);text-align:right;padding:10px 13px;background:linear-gradient(90deg,transparent,rgba(4,10,14,.58));border-right:2px solid rgba(151,178,191,.42);color:#cbd5d8;pointer-events:auto;font:11px/1.6 'Courier New',monospace;text-shadow:0 1px 5px #000;letter-spacing:.06em}
+.bag-title{display:block;color:#9eb4bf;font-size:10px;letter-spacing:.2em;margin-bottom:3px}
+#bagItems{color:#d3d9d8;overflow-wrap:anywhere}
+.bag-use{display:none;margin-top:6px;padding:5px 9px;min-width:0;min-height:0;font:10px 'Courier New',monospace;letter-spacing:.1em;border-color:#6e9993;color:#b9ddd0;background:#071412aa}
+#tapeScreen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at center,#142129ee,#020507f5);backdrop-filter:blur(8px);}
+.tape-shell{width:min(650px,94vw);padding:clamp(20px,4vw,38px);border:1px solid #65747a;background:linear-gradient(145deg,#1a2428,#090e11);box-shadow:0 24px 90px #000, inset 0 0 40px #61717b12;color:#e0e2dc}
+.tape-head{display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid #536168;padding-bottom:17px}
+.tape-dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;background:#a53b33;box-shadow:0 0 14px #c63c33;margin-top:6px;animation:recPulse 1.4s infinite}
+@keyframes recPulse{50%{opacity:.35;box-shadow:0 0 3px #c63c33}}
+.tape-head small{font:10px 'Courier New',monospace;letter-spacing:.22em;color:#93aab2}.tape-head h2{font-size:clamp(19px,3vw,26px);letter-spacing:.12em;margin:7px 0}.tape-head p{margin:0;color:#aab7b8;font-style:italic}
+.tape-body{padding:24px 0 20px;color:#d8d9d4;font:clamp(14px,2.2vw,17px)/1.85 Georgia,serif;letter-spacing:.015em;user-select:text;-webkit-user-select:text}
+.tape-controls{display:flex;align-items:center;gap:10px;color:#aab8bb;font:11px 'Courier New',monospace}.tape-track{height:3px;flex:1;background:#3d4b50}.tape-track i{display:block;width:0;height:100%;background:#c7d3d2;transition:width .1s linear}
+.tape-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.tape-buttons button{flex:1;min-width:140px;letter-spacing:.12em;font-size:12px}.tape-clean{display:block;text-align:center;margin-top:18px;color:#71858b;max-width:none;font:10px 'Courier New',monospace;letter-spacing:.05em}
+#end{background:radial-gradient(ellipse at center,#1b2428,#020304 74%)}#end h2.end-title{font-size:clamp(32px,7vw,76px);letter-spacing:.28em;color:#d2d8d5;text-shadow:0 0 28px #6b9aa2,0 0 72px #24404a}
+#end p{max-width:620px;line-height:1.9;color:#b8c3c1;letter-spacing:.04em}
+body.cinematic #hud,body.cinematic #touch{opacity:0;transition:opacity .2s}
+#prompt{color:#dbe5e4;text-shadow:0 0 12px #000,0 0 20px #31515b}
+#chap{font:11px 'Courier New',monospace;letter-spacing:.23em;color:#abc1ca}
+#obj{font:14px Georgia,serif;max-width:65vw;color:#e0e3de}
+@media(max-width:700px){#inventory{right:8px;bottom:8px;max-width:58vw;font-size:9px;padding:7px 8px}.tape-buttons{flex-direction:column}.tape-buttons button{width:100%}#cineCaption{bottom:11vh;letter-spacing:.1em}}

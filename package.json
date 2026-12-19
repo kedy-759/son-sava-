@@ -1,0 +1,9 @@
+{
+  "name": "the-last-ward-v6",
+  "version": "6.0.0",
+  "private": true,
+  "description": "THE LAST WARD browser horror game with dependency-light HTTP and WebSocket co-op server",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "check": "node --check server.js"},
+  "engines": {"node": ">=18"}
+}
